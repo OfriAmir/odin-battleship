@@ -4,23 +4,144 @@
   box-sizing: border-box;
 }
 
+:root {
+    
+}
+
 body {
     height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr 8.5fr 0.5fr;
 }
 
 header {
-    height: 10%;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: rgb(253, 215, 157);
+    background-color: rgb(92, 23, 23);
+    color: rgb(255, 193, 193)
     
 }
 
 header .title {
     font-size: 2rem;
+    width: max-content;
 }
 
 footer {
-    height: 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(214, 214, 214);
 }
+
+main {
+    background-image: linear-gradient(130deg, brown, rgb(255, 187, 84), rgb(253, 215, 157),rgb(255, 187, 84), brown);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* padding: 0 clamp(50px, 30%, 300px); */
+}
+
+/* ****************************** */
+
+/* Start Screen */
+
+.start-screen {
+    width: clamp(200px, 40%, 500px);
+    display: grid;
+    place-items: center;
+    gap: 10vh
+    /* height: 100%; */
+    /* background-color: rgb(0 0 0 / 0.1); */
+}
+
+.start-screen h1 {
+    text-align: center;
+    text-shadow: 1px 1px 2px black;
+    /* margin: 30% 0 20% 0; */
+}
+
+.start-screen p {
+    font-size: 1.5rem;
+    text-align: center;
+    text-shadow: 0 0 5px purple;
+    /* margin-bottom: 30% */
+}
+
+.start-screen button{
+    padding: 10px 20px;
+    background-color: rgb(0, 217, 255);
+    outline: 0;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgb(0 0 0 / 0.5);
+    cursor: pointer;
+}
+
+/* ****************************** */
+
+/* Game Screen */
+
+.game-container {
+    /* width: 1000px; */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+}
+
+.player-container {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    grid-template-rows: max-content max-content;
+    gap: 32px;
+}
+
+.player-container h2 {
+    grid-column: 1 / 3;
+    text-align: center;
+}
+
+.h-gameboard {
+    grid-column: 2 / 3;
+}
+
+.ships-container {
+    width: 50px;
+    height: 50px;
+}
+
+.gameboard {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 8px;
+}
+
+.coord,
+.vertical-indicator,
+.horizontal-indicator{
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+}
+
+.coord {
+    background-color: rgb(0 0 0 / 0.2);
+}
+
+.c-gameboard .coord:not(.dead):hover {
+    background-color: rgba(253, 153, 71, 0.479);
+    cursor: pointer;
+}
+
+.vertical-indicator,
+.horizontal-indicator {
+    text-align: center;
+    line-height: 30px; /*That centers the text vertically, for some reason.*/
+}
+
+
+
+
+

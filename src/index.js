@@ -1,6 +1,6 @@
 import "./style.css"
 import Player from "./player.js"
-import displayModule from "./displayController.js"
+import displayModule from "./display/display-controller.js"
 
 const display = displayModule()
 const game = () => {

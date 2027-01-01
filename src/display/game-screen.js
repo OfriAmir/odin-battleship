@@ -1,35 +1,15 @@
-import Gameboard from "./gameboard.js"
-import DOMPurify from "dompurify"
-export default function displayController() {
-    const body = document.querySelector("body")
-    const main = document.querySelector("main")
-
-    const startScreen = new DocumentFragment()
-    startScreen.h1 = document.createElement("h1")
-    startScreen.h1.textContent = "Welcome to my Battleship game!"
-    startScreen.append(startScreen.h1)
-    startScreen.p = document.createElement("p")
-    startScreen.p.dirtyContent = "This game was created as a the final project of the JavaScript course in <a href=`https://www.theodinproject.com/lessons/node-path-javascript-battleship`>The Odin Project</a>. For instructions, read this <a href='https://en.wikipedia.org/wiki/Battleship_(game)'>wikipedia page</a>. Enjoy!"
-    startScreen.p.cleanContent = DOMPurify.sanitize(startScreen.p.dirtyContent)
-    console.log(startScreen.p.cleanContent)
-    startScreen.p.innerHTML = startScreen.p.cleanContent
-    startScreen.append(startScreen.p)
-    startScreen.btn = document.createElement("button")
-    startScreen.btn.textContent = "Play"
-    startScreen.append(startScreen.btn)
-
-    main.appendChild(startScreen)
-
-
-
-    const gameboardsWrapper = document.createElement("div")
-    gameboardsWrapper.classList.add("gameboards-wrapper")
+    
+export default function gameScreenModule() {
+    const gameContainer = document.createElement("div")
+    gameContainer.classList.add("game-container")
 
     //h is for human, c is for computer.
     const hGameboard = document.createElement("div")
     hGameboard.classList.add("gameboard")
+    hGameboard.classList.add("h-gameboard")
     const cGameboard = document.createElement("div")
     cGameboard.classList.add("gameboard");
+    cGameboard.classList.add("c-gameboard");
 
     const hCoords = []
     const hVerticalIndicators = []
@@ -40,8 +20,8 @@ export default function displayController() {
 
     for (let i = 0; i < 15*15; i++){
         const div = document.createElement("div")
-        if (i % 15 === 1 || i > 209) {
-            if (i % 15 === 1){
+        if (i % 15 === 0 || i > 209) {
+            if (i % 15 === 0){
                 div.classList.add("vertical-indicator")
                 hVerticalIndicators.push(div)
             }
@@ -58,8 +38,8 @@ export default function displayController() {
 
     for (let i = 0; i < 15*15; i++){
         const div = document.createElement("div")
-        if (i % 15 === 1 || i > 209) {
-            if (i % 15 === 1){
+        if (i % 15 === 0 || i > 209) {
+            if (i % 15 === 0){
                 div.classList.add("vertical-indicator")
                 cVerticalIndicators.push(div)
             }
@@ -79,12 +59,27 @@ export default function displayController() {
     for (let i = 0; i < 14; i++){
         hVerticalIndicators[i].textContent = letters[i]
         cVerticalIndicators[i].textContent = letters[i]
-        hHorizontalIndicators[i+1].textContent = i
-        cHorizontalIndicators[i+1].textContent = i 
+        hHorizontalIndicators[i+1].textContent = i + 1
+        cHorizontalIndicators[i+1].textContent = i + 1
     }
 
+    const hContainer = document.createElement("div")
+    hContainer.classList.add("player-container", "h-container")
+    const hTitle = document.createElement("h2")
+    hTitle.textContent = "You"
+    const hShipsContainer = document.createElement("div")
+    hShipsContainer.classList.add("ships-container")
+    hContainer.append(hTitle, hGameboard, hShipsContainer)
 
-    
+    const cContainer = document.createElement("div")
+    cContainer.classList.add("player-container", "c-container")
+    const cTitle = document.createElement("h2")
+    cTitle.textContent = "Comuter"
+    const cShipsContainer = document.createElement("div")
+    cShipsContainer.classList.add("ships-container")
+    cContainer.append(cTitle, cGameboard, cShipsContainer)
 
+    gameContainer.append(hContainer, cContainer)
 
-}
+    return {gameContainer, hGameboard, cGameboard,}
+}     
